@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Gessica ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ff7eb3, #a18cd1);
+}
+
+/* FUNDO DESFOCADO */
+.bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.bg span {
+    position: absolute;
+    font-size: 80px;
+    opacity: 0.15;
+    filter: blur(8px);
+    animation: float 20s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); }
+    100% { transform: translateY(-10vh); }
+}
+
+/* CORAÇÃO */
+.pixel-heart {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: grid;
+    grid-template-columns: repeat(14, 26px);
+    gap: 4px;
+    z-index: 2;
+}
+
+.pixel {
+    font-size: 20px;
+    opacity: 0;
+    transform: scale(0);
+    transition: 0.4s;
+    text-shadow: 0 0 10px #ff2e63, 0 0 20px #ff2e63;
+}
+
+/* TEXTO */
+.text {
+    position: absolute;
+    top: 70%;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    font-size: 42px;
+    font-weight: bold;
+    text-shadow: 0 0 15px #000;
+    z-index: 2;
+}
+
+/* RAIN */
+.heart {
+    position: absolute;
+    animation: fall linear infinite;
+    z-index: 1;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-10vh); opacity: 1; }
+    100% { transform: translateY(110vh); opacity: 0; }
+}
+
+/* BOTÃO */
+.button {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 25px;
+    background: #ff2e63;
+    border: none;
+    color: white;
+    border-radius: 20px;
+    cursor: pointer;
+    z-index: 2;
+}
+
+/* POPUP (CORRIGIDO ROSA) */
+.popup {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: linear-gradient(135deg, #ff7eb3, #a18cd1);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    transition: 0.4s;
+    z-index: 3;
+    color: white;
+    box-shadow: 0 0 20px rgba(255, 0, 100, 0.5);
+}
+
+.popup.show {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* GLOW */
+.glow {
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    background: radial-gradient(circle, rgba(255,255,255,0.2), transparent);
+    pointer-events: none;
+    z-index: 1;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg" id="bg"></div>
+
+<div class="pixel-heart" id="heart"></div>
+<div class="text" id="text"></div>
+
+<button class="button" onclick="openMessage()">Clique aqui ❤️</button>
+
+<div class="popup" id="popup">
+    <h2>💌 Pra você, Gessica</h2>
+    <p>Você faz tudo ser mais bonito só por existir. ❤️</p>
+</div>
+
+<div class="glow" id="glow"></div>
+
+<audio autoplay loop>
+<source src="https://www2.cs.uic.edu/~i101/SoundFiles/Canon.wav">
+</audio>
+
+<script>
+// FUNDO CORAÇÕES DESFOCADOS
+const bg = document.getElementById("bg");
+for (let i = 0; i < 20; i++) {
+    const span = document.createElement("span");
+    span.innerHTML = "❤️";
+    span.style.left = Math.random()*100+"vw";
+    span.style.animationDuration = (15 + Math.random()*10) + "s";
+    bg.appendChild(span);
+}
+
+// FORMATO CORAÇÃO
+const shape = [
+  "00001100110000",
+  "00011111111100",
+  "00111111111110",
+  "01111111111111",
+  "01111111111111",
+  "01111111111111",
+  "00111111111110",
+  "00011111111100",
+  "00001111111000",
+  "00000111110000",
+  "00000011100000",
+  "00000001000000"
+];
+
+const container = document.getElementById("heart");
+
+// ANIMAÇÃO FORMANDO
+shape.forEach((row, r) => {
+    row.split("").forEach((col, c) => {
+        const div = document.createElement("div");
+
+        if (col === "1") {
+            div.classList.add("pixel");
+            div.innerHTML = "❤️";
+
+            setTimeout(() => {
+                div.style.opacity = 1;
+                div.style.transform = "scale(1)";
+            }, (r * 100 + c * 40));
+        }
+
+        container.appendChild(div);
+    });
+});
+
+// TEXTO DIGITANDO
+const msg = "Gessica, eu te amo ❤️";
+let i = 0;
+function typing() {
+    if (i < msg.length) {
+        document.getElementById("text").innerHTML += msg.charAt(i);
+        i++;
+        setTimeout(typing, 80);
+    }
+}
+typing();
+
+// RAIN
+setInterval(() => {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = "❤️";
+    h.style.left = Math.random()*100+"vw";
+    h.style.fontSize = (10+Math.random()*20)+"px";
+    h.style.animationDuration = (4+Math.random()*4)+"s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),8000);
+},120);
+
+// BOTÃO
+function openMessage() {
+    document.getElementById("popup").classList.add("show");
+}
+
+// GLOW
+const glow = document.getElementById("glow");
+document.addEventListener("mousemove", e => {
+    glow.style.left = e.clientX + "px";
+    glow.style.top = e.clientY + "px";
+});
+</script>
+
+</body>
+</html>
